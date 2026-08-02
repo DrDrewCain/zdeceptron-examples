@@ -56,6 +56,10 @@ Two rules generate everything else:
 
 **Secrecy flows.** `apiKey` is `secret`. Its taint propagates through every derivation, and a secret-tainted value reaching client state or the view is a **compile error**. The API key cannot leak to the browser — not by convention, by type.
 
+### [`todo.zd`](todo.zd) — aspirational
+
+The canonical UI benchmark, and the most useful file here: writing it revealed four gaps in the language design. It uses syntax ZDeceptron does not yet define (there is no way to declare a `Todo` record), and is kept deliberately to document both the target and the open questions.
+
 ## Syntax notes
 
 ZDeceptron uses words where the evidence supports words, and symbols where it doesn't.
