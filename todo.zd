@@ -48,7 +48,7 @@ view
         # `todos` is durable, so `visible` is server-derived, so reading
         # it here yields Remote of List of Todo. The loading and failure
         # states are not optional.
-        when visible is
+        when visible
             Loading           show Spinner
             Failed with error show ErrorBar, message is error.message
             Ready with list

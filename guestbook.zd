@@ -39,7 +39,7 @@ view
         # type exactly where the network is. You cannot forget the
         # loading state, because you cannot read through the variant
         # without eliminating it.
-        when greeting is
+        when greeting
             Loading           show Spinner
             Failed with error show ErrorBar, message is error.message
             Ready with text   show Text text
@@ -47,7 +47,7 @@ view
         # `visits` is durable, so it is Remote here too.
         Row
             Text "visits so far:"
-            when visits is
+            when visits
                 Loading           show Spinner
                 Failed with error show ErrorBar, message is error.message
                 Ready with total  show Text total
