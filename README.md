@@ -1,0 +1,90 @@
+# ZDeceptron Examples
+
+Programs written in [ZDeceptron](https://github.com/DrDrewCain/zdeceptron) — a reactive dataflow language where placement is a property of state, and the compiler derives the network.
+
+> ⚠️ **These do not run yet.** The ZDeceptron compiler is under active development: the lexer and parser work, but code generation and the runtime do not exist. These files are real ZDeceptron source, not pseudocode — but nothing executes them today. See [Status](#status).
+
+---
+
+## The idea in one line
+
+You declare *where state lives*. The compiler emits the browser bundle, the serverless functions, the persistence, and the RPC between them.
+
+You never write a `fetch`, an API route, a schema, a migration, or a deploy config.
+
+## Examples
+
+### [`hello.zd`](hello.zd)
+
+The smallest useful program: one piece of client state, one view.
+
+```
+state name is client Text starting "world"
+
+view
+    Column
+        Heading "Hello, ZDeceptron"
+        Input name, hint is "your name"
+        Text name
+```
+
+### [`counter.zd`](counter.zd)
+
+Source state, derived state, and event handlers.
+
+```
+state count   is client Whole starting 0
+state doubled is client Whole from count * 2
+```
+
+`starting` declares state you set directly. `from` declares state the compiler recomputes when its inputs change. **There is no dependency array** — `doubled` re-derives because it reads `count`, and the signal graph knows that. Refactoring the expression into a helper function cannot break the reactivity, which is the failure mode Svelte documented in its move to runes.
+
+### [`guestbook.zd`](guestbook.zd)
+
+All three placements in one file — this is the one worth reading.
+
+```
+secret state apiKey  is server  Text  from environment "GREETING_API_KEY"
+       state visits  is durable Whole starting 0
+       state name    is client  Text  starting ""
+       state greeting is server Text  from politeGreeting with name, apiKey
+```
+
+Two rules generate everything else:
+
+**Crossing a boundary is visible in the type.** Reading `visits` or `greeting` from the client yields `Remote of T` — `Loading | Ready | Failed` — not `T`. The network appears in your types exactly where the network is, and nowhere else. You cannot forget a loading state, because you cannot read through the variant without eliminating it.
+
+**Secrecy flows.** `apiKey` is `secret`. Its taint propagates through every derivation, and a secret-tainted value reaching client state or the view is a **compile error**. The API key cannot leak to the browser — not by convention, by type.
+
+## Syntax notes
+
+ZDeceptron uses words where the evidence supports words, and symbols where it doesn't.
+
+| Category | Form |
+|---|---|
+| Boolean logic | `and`, `or`, `not` |
+| Equality | `is`, `is not` — one operator, no coercion |
+| Indexing | `at` |
+| Comparison, arithmetic | `<` `>` `<=` `>=`, `+` `-` `*` `/` |
+| Nesting | indentation |
+| Comments | `#` |
+| Sigils | none — no `@`, `$`, `=>`, `...`, `?.`, `??`, `!` |
+
+The word forms come from Stefik & Siebert (*ACM Transactions on Computing Education* 13(4), 2013), which found that C-style syntax scored **no better with novices than randomly generated syntax**, while Python, Ruby, and Quorum scored significantly better — and isolated symbol operators and brace density as the specific offenders. Arithmetic and comparison keep their symbols because that study measured boolean operators and control flow, not mathematical notation.
+
+Comments use `#` for the same reason in reverse: an earlier draft used the word `note`, which silently swallowed the rest of any line using `note` as a field name. Comment markers were never within the evidence's scope, and Python — which scored well in that same study — uses `#`.
+
+## Status
+
+| Stage | State |
+|---|---|
+| Lexer, AST, expression/statement/declaration parsing | ✅ working |
+| View parser, diagnostics, CLI | 🚧 in progress |
+| Name resolution, type checker, placement + information-flow pass | ⬜ planned |
+| Code generation, runtime, dev server | ⬜ planned |
+
+When the compiler can run these, this README will say so and show the output.
+
+## License
+
+MIT
