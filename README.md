@@ -60,6 +60,14 @@ Two rules generate everything else:
 
 The canonical UI benchmark, and the most useful file here: writing it revealed four gaps in the language design. It uses syntax ZDeceptron does not yet define (there is no way to declare a `Todo` record), and is kept deliberately to document both the target and the open questions.
 
+### [`leaderboard.zd`](leaderboard.zd)
+
+Exercises every pipeline clause (`from` / `keep` / `sort` / `map` / `take first`), nested conditionals, comparison operators, and nested collection types (`Map of Text to List of Player`). Parses.
+
+### [`components.zd`](components.zd) — aspirational
+
+User-defined components, component-local state, `children`, and module imports. Designed in spec §14D but not yet implemented — written to test the design before a compiler exists to test it.
+
 ## Syntax notes
 
 ZDeceptron uses words where the evidence supports words, and symbols where it doesn't.
