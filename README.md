@@ -68,6 +68,10 @@ Exercises every pipeline clause (`from` / `keep` / `sort` / `map` / `take first`
 
 User-defined components, component-local state, `children`, and module imports. Designed in spec §14D but not yet implemented — written to test the design before a compiler exists to test it.
 
+### [`blog.zd`](blog.zd) — aspirational
+
+A static blog, modelled on the portfolio that is milestone 7. Uses the `static` placement, the FFI, and `record` declarations. Writing it found that the language has **no standard library** — no text operations, no way to eliminate an `Option`, no date handling. That gap is now spec §14F.
+
 ## Syntax notes
 
 ZDeceptron uses words where the evidence supports words, and symbols where it doesn't.
