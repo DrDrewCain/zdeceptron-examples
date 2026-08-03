@@ -50,7 +50,7 @@ view
         # states are not optional.
         when visible
             Loading           show Spinner
-            Failed with error show ErrorBar, message is error.message
+            Failed with error show ErrorBar message is error.message
             Ready with list
                 each todo in list
                     Row todo.title, padding is 8

@@ -41,7 +41,7 @@ view
         # without eliminating it.
         when greeting
             Loading           show Spinner
-            Failed with error show ErrorBar, message is error.message
+            Failed with error show ErrorBar message is error.message
             Ready with text   show Text text
 
         # `visits` is durable, so it is Remote here too.
@@ -49,7 +49,7 @@ view
             Text "visits so far:"
             when visits
                 Loading           show Spinner
-                Failed with error show ErrorBar, message is error.message
+                Failed with error show ErrorBar message is error.message
                 Ready with total  show Text total
 
         # Mutating durable state from a click compiles to a generated,
