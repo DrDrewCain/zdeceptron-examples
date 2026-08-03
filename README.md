@@ -2,7 +2,13 @@
 
 Programs written in [ZDeceptron](https://github.com/DrDrewCain/zdeceptron) — a reactive dataflow language where placement is a property of state, and the compiler derives the network.
 
-> ⚠️ **These do not run yet.** The ZDeceptron compiler is under active development: the lexer and parser work, but code generation and the runtime do not exist. These files are real ZDeceptron source, not pseudocode — but nothing executes them today. See [Status](#status).
+> ⚠️ **These do not run yet.** The compiler's front end works — every example below marked ✅ is verified by `zdc parse` in CI — but there is no code generator or runtime, so nothing executes. These are real ZDeceptron source files, not pseudocode. See [Status](#status).
+
+```sh
+git clone https://github.com/DrDrewCain/zdeceptron && cd zdeceptron
+cargo build --release
+./target/release/zdc parse examples/hello.zd
+```
 
 ---
 
@@ -94,10 +100,24 @@ Comments use `#` for the same reason in reverse: an earlier draft used the word 
 
 | Stage | State |
 |---|---|
-| Lexer, AST, expression/statement/declaration parsing | ✅ working |
-| View parser, diagnostics, CLI | 🚧 in progress |
-| Name resolution, type checker, placement + information-flow pass | ⬜ planned |
+| Lexer, AST, full parser, diagnostics, `zdc parse` | ✅ working |
+| Name resolution, type checker | ⬜ planned |
+| Placement + information-flow pass | ⬜ planned |
 | Code generation, runtime, dev server | ⬜ planned |
+
+**Which examples parse today**
+
+| Example | Parses | Blocked on |
+|---|---|---|
+| `hello.zd` | ✅ | — |
+| `counter.zd` | ✅ | — |
+| `guestbook.zd` | ✅ | — |
+| `leaderboard.zd` | ✅ | — |
+| `todo.zd` | ✅ | `record` declarations to typecheck |
+| `components.zd` | ❌ | `component`, `use`, `children` (spec §14D) |
+| `blog.zd` | ❌ | `static`, `record`, `foreign` (spec §14C.3b, §14E, §14B.1) |
+
+The two that do not parse are deliberate. Each was written to test a design against a real program *before* implementing it, and each found gaps that way — `todo.zd` found four, `blog.zd` found that the language has no standard library at all.
 
 When the compiler can run these, this README will say so and show the output.
 
